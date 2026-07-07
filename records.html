@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEase Admin | Records</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🛒</span>
+      <div>
+        <div class="brand-name">ShopEase</div>
+        <div class="brand-sub">System</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-label">Main</span>
+      <a href="index.html"     class="nav-link">▣ Dashboard</a>
+      <a href="register.php"  class="nav-link">＋ Add Customer</a>
+      <a href="complaint.php" class="nav-link">✎ Add Complaint</a>
+      <a href="records.html"   class="nav-link active">≡ View Records</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-name">Admin</div>
+          <div class="admin-role">User</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title">All Records</h1>
+        <p class="page-sub">View all customer and complaint records</p>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-bar">
+      📌 This shows sample records for demonstration purposes
+    </div>
+
+    <!-- CUSTOMERS TABLE -->
+    <section class="section-block">
+      <div class="table-header">
+        <h2 class="section-title">Customer Records</h2>
+        <a href="register.php" class="btn btn-primary btn-sm">+ Add Customer</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="customers-tbody">
+            <tr>
+              <td colspan="5" style="text-align:center;padding:20px;color:#999;">Loading records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS TABLE -->
+    <section class="section-block">
+      <div class="table-header">
+        <h2 class="section-title">Complaints & Reviews</h2>
+        <a href="complaint.php" class="btn btn-primary btn-sm">+ Add Complaint</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Priority</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="complaints-tbody">
+            <tr>
+              <td colspan="5" style="text-align:center;padding:20px;color:#999;">Loading records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Load and display customer records
+    fetch('data/customers.json')
+      .then(res => res.json().catch(() => []))
+      .then(data => {
+        const tbody = document.getElementById('customers-tbody');
+        if (!data || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999;">No records yet</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.map(c => `
+          <tr>
+            <td><span class="id-badge">${c.id}</span></td>
+            <td>${c.name}</td>
+            <td>${c.phone}</td>
+            <td>${c.address}</td>
+            <td><span class="badge active">${c.status}</span></td>
+          </tr>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('customers-tbody').innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999;">Error loading records</td></tr>';
+      });
+
+    // Load and display complaint records
+    fetch('data/complaints.json')
+      .then(res => res.json().catch(() => []))
+      .then(data => {
+        const tbody = document.getElementById('complaints-tbody');
+        if (!data || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999;">No complaints yet</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.map(c => {
+          const priorityClass = c.priority === 'High' ? 'high' : (c.priority === 'Medium' ? 'medium' : 'low');
+          return `
+            <tr>
+              <td><span class="id-badge">${c.ticket}</span></td>
+              <td>${c.cname} (${c.cid})</td>
+              <td>${c.type}</td>
+              <td><span class="badge ${priorityClass}">🔴 ${c.priority}</span></td>
+              <td><span class="badge pending">${c.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('complaints-tbody').innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#999;">Error loading records</td></tr>';
+      });
+  </script>
+</body>
+</html>

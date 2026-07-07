@@ -1,0 +1,49 @@
+[
+    {
+        "ticket": "TKT-9E5A6B",
+        "cid": "1289",
+        "cname": "Surya",
+        "type": "Delivery Issue",
+        "priority": "Low",
+        "description": "Product Damaged",
+        "status": "Resolved",
+        "queue": 8,
+        "date": "2026-04-19 03:03:49",
+        "resolved_date": "2026-04-19 03:13:02"
+    },
+    {
+        "ticket": "TKT-BCB1BB",
+        "cid": "1014",
+        "cname": "Harsh",
+        "type": "Delivery Issue",
+        "priority": "High",
+        "description": "Damaged",
+        "status": "Resolved",
+        "queue": 7,
+        "date": "2026-04-19 03:18:09",
+        "resolved_date": "2026-04-19 03:18:47"
+    },
+    {
+        "ticket": "TKT-63376D",
+        "cid": "9985",
+        "cname": "Harsh",
+        "type": "Refund Request",
+        "priority": "Low",
+        "description": "Fahhhhhhhhhhhhh",
+        "status": "Resolved",
+        "queue": 6,
+        "date": "2026-06-02 14:38:24",
+        "resolved_date": "2026-06-02 14:39:13"
+    },
+    {
+        "ticket": "TKT-442E9E",
+        "cid": "5062",
+        "cname": "hhg",
+        "type": "Complaint",
+        "priority": "High",
+        "description": "sdfghjk",
+        "status": "Pending",
+        "queue": 8,
+        "date": "2026-07-07 17:00:03"
+    }
+]
